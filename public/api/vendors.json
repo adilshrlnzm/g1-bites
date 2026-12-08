@@ -97,5 +97,23 @@
         "available": true
       }
     ]
+  },
+  {
+    "id": "2418733-fowlboys",
+    "name": "Fowlboys Diner",
+    "location": "Student Center, 1st Floor",
+    "openHours": "8:00 am - 10:00 pm",
+    "isOpen": true,
+    "menu": [
+      { "id": "2418733-s1", "name": "Nashville Sandwich", "description": "nashville chicken thigh, house slaw, house pickles, comeback sauce, pretzel buns", "price": 26, "category": "Sandwiches", "available": true },
+      { "id": "2418733-sh1", "name": "Chicken & Waffle", "description": "2 pc bone in fried chicken OR 5 pc tenders, buttermilk waffle, Fowl Jam & a glass of maple syrup (signature dish)", "price": 35, "category": "For Sharing", "available": true},
+      { "id": "2418733-sh8", "name": "Loaded Fries", "description": "shoestring fries, chicken chilli, cheddar cheese, jalapenos, ranch sauce & fried shallot", "price": 28, "category": "For Sharing", "available": true},
+      { "id": "2418733-sh9", "name": "Hot Honey Habanero Wings", "description": "wings coated with habanero honey", "price": 28, "category": "For Sharing", "available": true},
+      { "id": "2418733-sh10", "name": "Tater Tots", "description": "crispy tater tots", "price": 18, "category": "For Sharing", "available": true},
+      { "id": "2418733-sh11", "name": "Fries", "description": "classic fries", "price": 13, "category": "For Sharing", "available": true},
+      { "id": "2418733-d1", "name": "Ice Water", "description": "Refreshing chilled water", "price": 1, "category": "Drinks", "available": true},
+      { "id": "2418733-d2", "name": "Soft Drinks", "description": "Choice of Coca-Cola, Sprite, or Fanta", "price": 4, "category": "Drinks", "available": true},
+      { "id": "2418733-d3", "name": "Vanilla Milkshake", "description": "Handcrafted vanilla shake made with Australian Ice Cream and authentic ingredients.", "price": 16.5, "category": "Drinks", "available": true}
+    ]
   }
 ]
