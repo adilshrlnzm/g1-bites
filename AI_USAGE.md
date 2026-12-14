@@ -7,6 +7,10 @@ what you asked, what the AI gave you, and what you changed or rejected.
 |------|----====--|-------------------------------------------------------------|-------------------------------------|
 | 9/12 | Deepseek | double check if i missed anything before commiting base app | i didnt change anything             |
 
-## <next matric>
+## 2411925
+| Date | Tool | What I asked | What I changed / rejected |
+|------|------|--------------|---------------------------|
+
+## 2419609
 | Date | Tool | What I asked | What I changed / rejected |
 |------|------|--------------|---------------------------|

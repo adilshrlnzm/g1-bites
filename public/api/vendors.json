@@ -99,6 +99,195 @@
     ]
   },
   {
+    "id": "2418733-fowlboys",
+    "name": "Fowlboys Diner",
+    "location": "Student Center, 1st Floor",
+    "openHours": "8:00 am - 10:00 pm",
+    "isOpen": true,
+    "menu": [
+      { "id": "2418733-s1", "name": "Nashville Sandwich", "description": "nashville chicken thigh, house slaw, house pickles, comeback sauce, pretzel buns", "price": 26, "category": "Sandwiches", "available": true },
+      { "id": "2418733-sh1", "name": "Chicken & Waffle", "description": "2 pc bone in fried chicken OR 5 pc tenders, buttermilk waffle, Fowl Jam & a glass of maple syrup (signature dish)", "price": 35, "category": "For Sharing", "available": true},
+      { "id": "2418733-sh8", "name": "Loaded Fries", "description": "shoestring fries, chicken chilli, cheddar cheese, jalapenos, ranch sauce & fried shallot", "price": 28, "category": "For Sharing", "available": true},
+      { "id": "2418733-sh9", "name": "Hot Honey Habanero Wings", "description": "wings coated with habanero honey", "price": 28, "category": "For Sharing", "available": true},
+      { "id": "2418733-sh10", "name": "Tater Tots", "description": "crispy tater tots", "price": 18, "category": "For Sharing", "available": true},
+      { "id": "2418733-sh11", "name": "Fries", "description": "classic fries", "price": 13, "category": "For Sharing", "available": true},
+      { "id": "2418733-d1", "name": "Ice Water", "description": "Refreshing chilled water", "price": 1, "category": "Drinks", "available": true},
+      { "id": "2418733-d2", "name": "Soft Drinks", "description": "Choice of Coca-Cola, Sprite, or Fanta", "price": 4, "category": "Drinks", "available": true},
+      { "id": "2418733-d3", "name": "Vanilla Milkshake", "description": "Handcrafted vanilla shake made with Australian Ice Cream and authentic ingredients.", "price": 16.5, "category": "Drinks", "available": true}
+    ]
+  },
+  {
+        "id": "2411925-furtive-katfe",
+        "name": "Furtive Katfe",
+        "location": "Mahallah Uthman, Block E",
+        "openHours": "10:00 am - 10:00 pm",
+        "isOpen": true,
+        "menu": [
+        {
+            "id": "2411925-f1",
+            "name": "Meow Cupcake",
+            "description": "Cupcake shaped like a kitty cat",
+            "price": 4.5,
+            "category": "Dessert",
+            "popular": true,
+            "available": true
+        },
+        {
+            "id": "2411925-f2",
+            "name": "Carrot Cake",
+            "description": "Yummy carrot cake, big enuf for a family",
+            "price": 16.0,
+            "category": "Dessert",
+            "popular": true,
+            "available": true
+        },
+        {
+            "id": "2411925-f3",
+            "name": "Tuna Taiyaki",
+            "description": "Fish-shaped pancake cake keki",
+            "price": 2.5,
+            "category": "Dessert",
+            "popular": false,
+            "available": false
+        },
+        {
+            "id": "2411925-d1",
+            "name": "Chocolate Catpucchino",
+            "description": "Brewed in purrfection",
+            "price": 5.0,
+            "category": "Drinks",
+            "popular": true,
+            "available": true
+        },
+        {
+            "id": "2411925-d2",
+            "name": "Pawmegranate Juice",
+            "description": "The only fruit i can make a pun of",
+            "price": 3.5,
+            "category": "Drinks",
+            "popular": false,
+            "available": false
+        },
+        {
+            "id": "2411925-d3",
+            "name": "Matcha Catnip Latte",
+            "description": "Matcha with some catnip (decoration)",
+            "price": 6.9,
+            "category": "Drinks",
+            "popular": true,
+            "available": true
+        },
+        {
+            "id": "2411925-s1",
+            "name": "Whiskers Fries",
+            "description": "Put them on your cheeks!",
+            "price": 3.0,
+            "category": "Snacks",
+            "popular": true,
+            "available": true
+        },
+        {
+            "id": "2411925-s2",
+            "name": "Meownigiri",
+            "description": "Savory onigini with cat ears",
+            "price": 1.5,
+            "category": "Snacks",
+            "popular": true,
+            "available": true
+        }
+        ]
+    },
+    {
+    "id": "2419609-Romantika Pizza",
+    "name": "Romantika Pizza",
+    "location": "Mahallah Zubair, Centre Facilities",
+    "openHours": "10:00 AM - 10:00 PM",
+    "isOpen": true,
+    "menu": [
+        {
+            "id": "2419609-m1",
+            "name": "Margerita Pizza",
+            "description": "Classic pizza with tomato sauce, mozzarella cheese, and fresh basil.",
+            "price": 15.0,
+            "category": "Pizza",
+            "popular": true,
+            "available": true
+        },
+        {
+            "id": "2419609-m2",
+            "name": "Pepperoni Pizza",
+            "description": "Delicious pizza topped with pepperoni slices and mozzarella cheese.",
+            "price": 15.0,
+            "category": "Pizza",
+            "popular": true,
+            "available": true
+        },
+        {
+            "id": "2419609-m3",
+            "name": "Veggie Pizza",
+            "description": "A healthy option with a variety of fresh vegetables and mozzarella cheese.",
+            "price": 15.5,
+            "category": "Pizza",
+            "popular": false,
+            "available": true
+        },
+        {
+            "id": "2419609-m4",
+            "name": "BBQ Chicken Pizza",
+            "description": "Pizza topped with BBQ sauce, grilled chicken, red onions, and mozzarella cheese.",
+            "price": 15.0,
+            "category": "Pizza",
+            "popular": true,
+            "available": true
+        },
+        {
+            "id": "2419609-m5",
+            "name": "Garlic Bread",
+            "description": "Toasted bread with garlic butter",
+            "price": 4.5,
+            "category": "Sides",
+            "popular": false,
+            "available": true
+        },
+        {
+            "id": "2419609-m6",
+            "name": "French Fries",
+            "description": "Golden crispy fries served with ketchup",
+            "price": 3.5,
+            "category": "Sides",
+            "popular": false,
+            "available": true
+        },
+        {
+            "id": "2419609-m7",
+            "name": "Chicken Nuggets",
+            "description": "Crispy chicken pieces served with dipping sauce",
+            "price": 6.0,
+            "category": "Sides",
+            "popular": false,
+            "available": true
+        },
+        {
+            "id": "2419609-m8",
+            "name": "Coca-Cola",
+            "description": "Refreshing soft drink",
+            "price": 2.0,
+            "category": "Beverages",
+            "popular": false,
+            "available": true
+        },
+        {
+            "id": "2419609-m9",
+            "name": "Orange Juice",
+            "description": "Freshly squeezed orange juice",
+            "price": 3.0,
+            "category": "Beverages",
+            "popular": false,
+            "available": true
+        }
+        ]
+},
+  {
     "id": "2411425-zafran-kitchen",
     "name": "Zafran's Kitchen",
     "location": "Mahallah Ali, Central Food Court",
