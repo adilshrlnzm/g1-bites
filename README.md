@@ -3,15 +3,16 @@ CampusEats for IIUM: one app, every member's shop.
 Live: https://g1-bites.web.app
 
 ## Members
-| Matric  | Role       | Shop        | Feature   | Branch             | Folder                  |
-|---------|------------|-------------|-----------|--------------------|-------------------------|
-| 2418733 | Setup lead | fowlboys    | favourites| feature-favourites | src/features/favourites |
-| 2410xxx | Member     | xxxxxxxxxxx | xxxxxxx   | xxxxxxxxxxxxxxx    | xxxxxxxxxxxxxxxxxxxx    |
+| Matric  | Role       | Shop           | Feature       | Branch                | Folder                    |
+|---------|------------|----------------|---------------|-----------------------|---------------------------|
+| 2418733 | Setup lead | fowlboys       | favourites    | feature-favourites    | src/features/favourites   |
+| 2411925 | Member     | furtive katfe  | promotions    | feature-promotions    | src/features/promotions   |
 
 ## Features
 | Feature    | Problem it solves (who it helps)         | Screen / route    | Firestore data | Offline strategy       |
 |------------|------------------------------------------|-------------------|----------------|------------------------|
 | Favourites | convenient for repeat customers          | /favourites       | favourites     | Stale-While-Revalidate |
+| Promotions | gives customers discounts for orders     | /promotions       | promotions     | Stale-While-Revalidate |
 
 ## Run it
 1. git clone https://github.com/adilshrlnzm/g1-bites.git && cd g1-bites
