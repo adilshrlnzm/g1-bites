@@ -367,5 +367,80 @@
         "special": false
       }
     ]
+  },
+  
+   {
+    "id": "2418547-kafe-boost",
+    "name": "Boost Juice",
+    "location": "IIUM Gombak, Student Mall",
+    "openHours": "10:00 am - 10:00 pm",
+    "isOpen": true,
+    "menu": [
+      {
+        "id": "2418547-boost-1",
+        "name": "All Berry Bang",
+        "description": "Mixed berries and apple juice",
+        "price": 12.9,
+        "category": "Fruit Smoothies",
+        "available": true
+      },
+      {
+        "id": "2418547-boost-2",
+        "name": "Mango Magic",
+        "description": "Mango, banana and yoghurt",
+        "price": 12.9,
+        "category": "Fruit Smoothies",
+        "available": true
+      },
+      {
+        "id": "2418547-boost-3",
+        "name": "Strawberry Squeeze",
+        "description": "Strawberry and apple juice",
+        "price": 12.9,
+        "category": "Fruit Smoothies",
+        "available": true
+      },
+      {
+        "id": "2418547-boost-4",
+        "name": "Banana Buzz",
+        "description": "Banana, honey and yoghurt",
+        "price": 12.9,
+        "category": "Fruit Smoothies",
+        "available": true
+      },
+      {
+        "id": "2418547-boost-5",
+        "name": "Watermelon Crush",
+        "description": "Watermelon and apple juice",
+        "price": 12.9,
+        "category": "Fruit Crushes",
+        "available": true
+      },
+      {
+        "id": "2418547-boost-6",
+        "name": "Mango Tango",
+        "description": "Tropical mango",
+        "price": 12.9,
+        "category": "Fruit Crushes",
+        "available": true
+      },
+      {
+        "id": "2418547-boost-7",
+        "name": "Passion Mango",
+        "description": "Passion fruit and mango",
+        "price": 12.9,
+        "category": "Fruit Crushes",
+        "available": true
+      },
+      {
+        "id": "2418547-boost-8",
+        "name": "King William Chocolate",
+        "description": "Rich chocolate smoothie",
+        "price": 13.9,
+        "category": "Special Blends",
+        "available": true
+      }
+    ]
   }
+
 ]
