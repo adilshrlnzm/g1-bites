@@ -9,6 +9,8 @@ Live: https://g1-bites.web.app
 | 2411925 | Member     | furtive katfe  | promotions    | feature-promotions    | src/features/promotions   |
 | 2419609 | Member     | romantika pizza  | order chat    | feature-order chat    | src/features/OrderChat   |
 | 2411425 | Member     | Zafran's Kitchen  | Rating and reviews   | feature-reviews   | src/features/reviews   |
+| 2418547 | Member     | boost juice    | group order | feature-groupOrder   | src/features/groupOrder     |
+
 
 
 ## Features
@@ -18,6 +20,7 @@ Live: https://g1-bites.web.app
 | Promotions | gives customers discounts for orders     | /promotions       | promotions     | Stale-While-Revalidate |
 | Order Chat | allows customer to communicate with vendors about their order     | /OrderChat       | OrderChat     | Network-First |
 | Rating and Reviews | Give starts and short reviews after pickup     | /reviews       | reviews     | Stale-While-Revalidate |
+| Group Order | Can order for a groups order     | /groupOrder       | groupOrder    | Stale-While-Revalidate |
 
 ## Run it
 1. git clone https://github.com/adilshrlnzm/g1-bites.git && cd g1-bites
