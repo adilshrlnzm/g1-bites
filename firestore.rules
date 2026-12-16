@@ -1,9 +1,20 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+
+    // 2418733: orders — signed-in users read/create only (reserved; orders currently client-side)
     match /orders/{orderId} {
       allow read, create: if request.auth != null;
       allow update, delete: if false;
+    }
+
+    // — Feature: Favourites · owner 2418733 —
+    match /users/{uid}/favourites/{shopId} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null
+        && request.auth.uid == uid
+        && request.resource.data.shopId == shopId;
+      allow delete: if request.auth != null && request.auth.uid == uid;
     }
   }
 }
