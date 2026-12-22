@@ -1,9 +1,29 @@
+// Feature: Favourites · owner 2418733
 // MenuItemCard gets one item through props and reports clicks upward through onAdd.
-function MenuItemCard({ item, onAdd }) {
+import FavouriteButton from '../features/favourites/FavouriteButton.jsx'
+
+function MenuItemCard({
+  item,
+  vendor,
+  onAdd,
+  isFav,
+  favDisabled,
+  onToggleFavourite,
+  user,
+}) {
   return (
     <article className="card menu-card">
-      <div className="thumb" aria-hidden="true">
-        {item.name.charAt(0)}
+      <div className="menu-card-top">
+        <div className="thumb" aria-hidden="true">
+          {item.name.charAt(0)}
+        </div>
+        {vendor && user && (
+          <FavouriteButton
+            isFav={isFav}
+            disabled={favDisabled}
+            onClick={() => onToggleFavourite(item, vendor)}
+          />
+        )}
       </div>
       <p className="tag">{item.category}</p>
       <h3>{item.name}</h3>

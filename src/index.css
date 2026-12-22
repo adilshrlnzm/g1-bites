@@ -107,3 +107,38 @@ a.card:hover { border-color: var(--green-light); }
 .btn-outline { background: #fff; color: var(--green); border: 1px solid var(--green); margin-top: 0.5rem; }
 .user-name { opacity: 0.9; font-size: 0.9rem; }
 .nav { align-items: center; }
+
+
+/* Favourites feature (item-level) */
+.menu-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+.menu-card-top .thumb { margin-bottom: 0; }
+
+.fav-btn {
+  background: #fff;
+  border: 1px solid #c5cbd3;
+  border-radius: 999px;
+  padding: 0.25rem 0.6rem;
+  cursor: pointer;
+  font: inherit;
+  font-size: 1.05rem;
+  line-height: 1;
+  color: #b3261e;
+}
+.fav-btn:hover { border-color: var(--green); }
+.fav-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.fav-btn.active {
+  background: #fdecea;
+  border-color: #b3261e;
+}
+
+.fav-remove {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+}
+
