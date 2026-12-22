@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router'
 import { useVendors } from '../hooks/useVendors.js'
 import MenuList from '../components/MenuList.jsx'
 import { Loading, ErrorMessage } from '../components/Status.jsx'
+import FavouriteButton from '../features/favourites/FavouriteButton.jsx'
 
 // The :id part of /vendor/:id arrives through useParams().
 function VendorPage() {
@@ -24,8 +25,13 @@ function VendorPage() {
   return (
     <section>
       <p><Link to="/">← All vendors</Link></p>
-      <h2 className="section-title">{vendor.name}</h2>
-      <p className="muted">{vendor.location} · {vendor.openHours}</p>
+      <div className="vendor-header">
+        <div>
+          <h2 className="section-title">{vendor.name}</h2>
+          <p className="muted">{vendor.location} · {vendor.openHours}</p>
+        </div>
+        <FavouriteButton vendor={vendor} />
+      </div>
       <MenuList items={vendor.menu} />
     </section>
   )
