@@ -3,13 +3,13 @@ CampusEats for IIUM: one app, every member's shop.
 Live: https://g1-bites.web.app
 
 ## Members
-| Matric  | Role       | Shop           | Feature       | Branch                | Folder                    |
-|---------|------------|----------------|---------------|-----------------------|---------------------------|
-| 2418733 | Setup lead | fowlboys       | favourites    | feature-favourites    | src/features/favourites   |
-| 2411925 | Member     | furtive katfe  | promotions    | feature-promotions    | src/features/promotions   |
-| 2419609 | Member     | romantika pizza  | order chat    | feature-order chat    | src/features/OrderChat   |
-| 2411425 | Member     | Zafran's Kitchen  | Rating and reviews   | feature-reviews   | src/features/reviews   |
-| 2418547 | Member     | boost juice    | group order | feature-groupOrder   | src/features/groupOrder     |
+| Matric  | Role       | Shop              | Feature             | Branch                | Folder                    |
+|---------|------------|-------------------|---------------------|-----------------------|---------------------------|
+| 2418733 | Setup lead | fowlboys          | favourites          | feature-favourites    | src/features/favourites   |
+| 2411925 | Member     | furtive katfe     | promotions          | feature-promotions    | src/features/promotions   |
+| 2419609 | Member     | romantika pizza   | order chat          | feature-order chat    | src/features/OrderChat    |
+| 2411425 | Member     | Zafran's Kitchen  | Rating and reviews  | feature-reviews       | src/features/reviews      |
+| 2418547 | Member     | boost juice       | group order         | feature-groupOrder    | src/features/groupOrder   |
 
 
 
@@ -28,7 +28,7 @@ Live: https://g1-bites.web.app
 3. Create .env.local with the VITE_FIREBASE_* keys (from the group chat, never on GitHub)
 4. npm run dev
 
-## Test accounts (for the demo; passwords shared privately)
+## Test accounts (for the demo; passwords is all '123456')
 | Role    | Email                   |
 |---------|-------------------------|
 | Admin   | admin@test.com          |

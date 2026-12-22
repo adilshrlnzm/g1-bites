@@ -2,7 +2,14 @@ import MenuItemCard from './MenuItemCard.jsx'
 import { useCart } from '../hooks/useCart.js'
 
 // MenuList gets addToCart from context instead of an onAdd prop.
-function MenuList({ items }) {
+function MenuList({
+  items,
+  vendor,
+  favourites = [],
+  favDisabled = false,
+  onToggleFavourite,
+  user,
+}) {
   const { addToCart } = useCart()
 
   if (items.length === 0) {
@@ -12,7 +19,16 @@ function MenuList({ items }) {
   return (
     <div className="grid">
       {items.map((item) => (
-        <MenuItemCard key={item.id} item={item} onAdd={addToCart} />
+        <MenuItemCard
+          key={item.id}
+          item={item}
+          vendor={vendor}
+          onAdd={addToCart}
+          isFav={favourites.some((f) => f.id === item.id)}
+          favDisabled={favDisabled}
+          onToggleFavourite={onToggleFavourite}
+          user={user}
+        />
       ))}
     </div>
   )

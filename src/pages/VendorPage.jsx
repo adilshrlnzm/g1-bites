@@ -2,13 +2,14 @@ import { Link, useParams } from 'react-router'
 import { useVendors } from '../hooks/useVendors.js'
 import MenuList from '../components/MenuList.jsx'
 import { Loading, ErrorMessage } from '../components/Status.jsx'
-import FavouriteButton from '../features/favourites/FavouriteButton.jsx'
 import VendorReviews from '../features/reviews/VendorReviews.jsx'
+import { useFavourites } from '../features/favourites/useFavourites.js'
 
 // The :id part of /vendor/:id arrives through useParams().
 function VendorPage() {
   const { id } = useParams()
   const { vendors, loading, error, reload } = useVendors()
+  const { favourites, loading: favLoading, toggleFavourite, user } = useFavourites()
 
   if (loading) return <Loading />
   if (error) return <ErrorMessage message={error} onRetry={reload} />
@@ -26,14 +27,16 @@ function VendorPage() {
   return (
     <section>
       <p><Link to="/">← All vendors</Link></p>
-      <div className="vendor-header">
-        <div>
-          <h2 className="section-title">{vendor.name}</h2>
-          <p className="muted">{vendor.location} · {vendor.openHours}</p>
-        </div>
-        <FavouriteButton vendor={vendor} />
-      </div>
-      <MenuList items={vendor.menu} />
+      <h2 className="section-title">{vendor.name}</h2>
+      <p className="muted">{vendor.location} · {vendor.openHours}</p>
+      <MenuList
+        items={vendor.menu}
+        vendor={vendor}
+        favourites={favourites}
+        favDisabled={favLoading}
+        onToggleFavourite={toggleFavourite}
+        user={user}
+      />
       <VendorReviews vendor={vendor} />
     </section>
   )

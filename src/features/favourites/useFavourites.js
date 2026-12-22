@@ -1,5 +1,5 @@
 // Feature: Favourites · owner 2418733
-// Lets a student heart a shop and see their favourited shops.
+// Lets a student save favourite menu items and reorder them fast.
 import { useEffect, useState } from 'react'
 import {
   collection,
@@ -19,7 +19,6 @@ export function useFavourites() {
   const [error, setError] = useState(null)
 
   useEffect(() => {
-    // Not signed in: no listener, empty list
     if (!user) {
       setFavourites([])
       setLoading(false)
@@ -30,12 +29,13 @@ export function useFavourites() {
     setError(null)
 
     const ref = collection(db, 'users', user.uid, 'favourites')
-
-    // onSnapshot returns an unsubscribe function
     const unsubscribe = onSnapshot(
       ref,
       (snapshot) => {
-        setFavourites(snapshot.docs.map((d) => ({ id: d.id, ...d.data() })))
+        const rows = snapshot.docs
+          .map((d) => ({ id: d.id, ...d.data() }))
+          .filter((f) => f.itemId)
+        setFavourites(rows)
         setLoading(false)
       },
       (err) => {
@@ -44,28 +44,30 @@ export function useFavourites() {
       }
     )
 
-    // React calls this when user changes or component unmounts
     return unsubscribe
   }, [user])
 
-  async function toggleFavourite(shop) {
+  async function toggleFavourite(item, vendor) {
     if (!user) return
 
-    // Doc id = shop id, so one doc per user per shop — cannot duplicate
-    const ref = doc(db, 'users', user.uid, 'favourites', shop.id)
-    const isFav = favourites.some((f) => f.id === shop.id)
+    const ref = doc(db, 'users', user.uid, 'favourites', item.id)
+    const isFav = favourites.some((f) => f.id === item.id)
 
     if (isFav) {
       await deleteDoc(ref)
     } else {
       await setDoc(ref, {
-        shopId: shop.id,
-        name: shop.name,
-        location: shop.location ?? '',
+        itemId: item.id,
+        name: item.name,
+        description: item.description ?? '',
+        price: item.price,
+        category: item.category ?? '',
+        vendorId: vendor.id,
+        vendorName: vendor.name,
         addedAt: serverTimestamp(),
       })
     }
   }
 
-  return { favourites, loading, error, toggleFavourite }
+  return { favourites, loading, error, toggleFavourite, user }
 }
