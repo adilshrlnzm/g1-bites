@@ -5,5 +5,93 @@ service cloud.firestore {
       allow read, create: if request.auth != null;
       allow update, delete: if false;
     }
+
+    // ── Feature: Reviews · owner 2411425 ──
+    match /reviews/{reviewId} {
+      // Assumed Data Model — Collection: reviews
+      // Document ID: {uid}_{vendorId} (enforces at most 1 review per user per vendor)
+      // Exact 9 fields required on both create and update:
+      //   - vendorId:   string        (1..100 chars, immutable on update)
+      //   - vendorName: string        (1..120 chars)
+      //   - rating:     int           (integer 1..5 inclusive; floats rejected)
+      //   - comment:    string        (0..300 chars; empty string allowed for star-only ratings)
+      //   - userId:     string        (1..128 chars, == request.auth.uid on create, immutable on update)
+      //   - authorName: string        (1..80 chars; denormalized public display name, no PII)
+      //   - orderId:    null | string (null or non-empty string 1..64 chars)
+      //   - createdAt:  timestamp     (== request.time on create, immutable on update)
+      //   - updatedAt:  timestamp     (== request.time on both create and update)
+
+      // Check that the request comes from a signed-in Firebase Auth user
+      function isAuthenticated() {
+        return request.auth != null;
+      }
+
+      // Check that the signed-in user owns the resource identified by userId
+      function isOwner(userId) {
+        return isAuthenticated() && request.auth.uid == userId;
+      }
+
+      // Validate that a field value is a string within [minLen, maxLen] characters
+      function isValidString(value, minLen, maxLen) {
+        return value is string && value.size() >= minLen && value.size() <= maxLen;
+      }
+
+      // Ensure none of the listed immutable fields are added, removed, or changed on update
+      function areImmutableFieldsUnchanged(fields) {
+        return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+      }
+
+      // Domain validator called on BOTH create and update (prevents Update Bypass)
+      function isValidReview(data) {
+        let allowedFields = [
+          'vendorId',
+          'vendorName',
+          'rating',
+          'comment',
+          'userId',
+          'authorName',
+          'orderId',
+          'createdAt',
+          'updatedAt'
+        ];
+        return data.keys().hasOnly(allowedFields)
+          && data.keys().hasAll(allowedFields)
+          && isValidString(data.vendorId, 1, 100)
+          && isValidString(data.vendorName, 1, 120)
+          && data.rating is int
+          && data.rating >= 1
+          && data.rating <= 5
+          && isValidString(data.comment, 0, 300)
+          && isValidString(data.userId, 1, 128)
+          && isValidString(data.authorName, 1, 80)
+          && (data.orderId == null || isValidString(data.orderId, 1, 64))
+          && data.createdAt is timestamp
+          && data.updatedAt is timestamp
+          && data.updatedAt == request.time;
+      }
+
+      // Read (get & list): signed-in users can read/stream reviews via onSnapshot
+      allow read: if isAuthenticated();
+
+      // Create: signed-in user, exact 9-field schema, deterministic {uid}_{vendorId} ID,
+      // userId locked to caller, and createdAt/updatedAt equal to server request.time
+      allow create: if isAuthenticated()
+        && isValidReview(request.resource.data)
+        && request.resource.data.userId == request.auth.uid
+        && reviewId == request.auth.uid + '_' + request.resource.data.vendorId
+        && request.resource.data.createdAt == request.time;
+
+      // Update: original review author only, full schema re-validated,
+      // userId/vendorId/createdAt remain immutable, updatedAt == request.time
+      allow update: if isOwner(resource.data.userId)
+        && isValidReview(request.resource.data)
+        && areImmutableFieldsUnchanged(['userId', 'vendorId', 'createdAt'])
+        && request.resource.data.userId == resource.data.userId
+        && request.resource.data.vendorId == resource.data.vendorId
+        && request.resource.data.createdAt == resource.data.createdAt;
+
+      // Delete: original review author only
+      allow delete: if isOwner(resource.data.userId);
+    }
   }
 }
