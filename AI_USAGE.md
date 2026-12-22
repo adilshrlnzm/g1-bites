@@ -23,5 +23,5 @@ what you asked, what the AI gave you, and what you changed or rejected.
 
 ## 2418547
 | Date | Tool | What I asked | What I changed / rejected |
-| 15/12 | Chatgpt | how to delete a branch | nothing |
-| 15/12 | Chatgpt | how to hard reset | nothing |
+|------|------|--------------|---------------------------|
+| 15/12 | Chatgpt | how to delete a branch & how to hard reset | nothing |

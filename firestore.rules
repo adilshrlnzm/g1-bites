@@ -17,6 +17,60 @@ service cloud.firestore {
       allow delete: if request.auth != null && request.auth.uid == uid;
     }
 
+        // — Feature: Group orders · owner 2418547 —
+    match /grouporders/{groupId} {
+      function isMember() {
+        return request.auth != null && request.auth.uid in resource.data.memberIds;
+      }
+
+      allow read: if isMember();
+
+      allow create: if request.auth != null
+        && request.resource.data.creatorId == request.auth.uid
+        && request.resource.data.memberIds == [request.auth.uid]
+        && request.resource.data.status == 'open';
+
+      // Join: add only yourself, while the order is open
+      allow update: if request.auth != null
+        && resource.data.status == 'open'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['memberIds'])
+        && request.resource.data.memberIds.hasAll(resource.data.memberIds)
+        && request.resource.data.memberIds.removeAll(resource.data.memberIds).hasOnly([request.auth.uid])
+        && request.auth.uid in request.resource.data.memberIds;
+
+      // Submit: creator only
+      allow update: if request.auth != null
+        && resource.data.creatorId == request.auth.uid
+        && resource.data.status == 'open'
+        && request.resource.data.status == 'submitted'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'submittedAt']);
+
+      match /items/{itemDocId} {
+        function group() {
+          return get(/databases/$(database)/documents/grouporders/$(groupId)).data;
+        }
+        function inGroup() {
+          return request.auth != null && request.auth.uid in group().memberIds;
+        }
+
+        allow read: if inGroup();
+
+        allow create, update: if inGroup()
+          && group().status == 'open'
+          && request.resource.data.userId == request.auth.uid
+          && itemDocId == request.auth.uid + '_' + request.resource.data.itemId
+          && request.resource.data.keys().hasOnly(['userId', 'userName', 'itemId', 'name', 'price', 'qty'])
+          && request.resource.data.qty is int
+          && request.resource.data.qty > 0
+          && request.resource.data.price is number
+          && request.resource.data.price >= 0;
+
+        allow delete: if inGroup()
+          && group().status == 'open'
+          && (resource.data.userId == request.auth.uid || group().creatorId == request.auth.uid);
+      }
+    }
+
     // ── Feature: Reviews · owner 2411425 ──
     match /reviews/{reviewId} {
       // Assumed Data Model — Collection: reviews
