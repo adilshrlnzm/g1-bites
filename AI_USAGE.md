@@ -25,3 +25,4 @@ what you asked, what the AI gave you, and what you changed or rejected.
 | Date | Tool | What I asked | What I changed / rejected |
 |------|------|--------------|---------------------------|
 | 15/12 | Chatgpt | how to delete a branch & how to hard reset | nothing |
+| 23/12 | Claude | help me do this feature: Group orders One order for a mahallah floor or club; members add items data in firestore: grouporders + items rule: Only members of that order | nothing |

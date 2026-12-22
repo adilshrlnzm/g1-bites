@@ -1,3 +1,5 @@
+// Feature: Group orders · owner 2418547
+// Displays the user's group orders and provides a form to create a new group order.
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { useVendors } from '../../hooks/useVendors.js'

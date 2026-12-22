@@ -1,4 +1,6 @@
-// Feature: Group orders
+// Feature: Group orders · owner 2418547
+// Provides Firestore functions and real-time listeners for creating, 
+// joining, managing, and submitting group orders.
 import { useEffect, useState } from 'react'
 import {
   addDoc, arrayUnion, collection, deleteDoc, doc, increment,
