@@ -1,8 +1,10 @@
 import { Link } from 'react-router'
 import { useCart } from '../hooks/useCart.js'
+import OrderReviewLinks, { useOrderReviewData } from '../features/reviews/OrderReviewLinks.jsx'
 
 function OrdersPage() {
   const { orders } = useCart()
+  const reviewData = useOrderReviewData()
 
   if (orders.length === 0) {
     return (
@@ -26,6 +28,7 @@ function OrdersPage() {
               {order.lines.map((l) => `${l.qty}× ${l.item.name}`).join(', ')}
             </p>
             <p className="price">RM {order.total.toFixed(2)}</p>
+            <OrderReviewLinks order={order} reviewData={reviewData} />
           </li>
         ))}
       </ul>

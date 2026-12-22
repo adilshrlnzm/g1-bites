@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router'
 import { useVendors } from '../hooks/useVendors.js'
 import MenuList from '../components/MenuList.jsx'
 import { Loading, ErrorMessage } from '../components/Status.jsx'
+import VendorReviews from '../features/reviews/VendorReviews.jsx'
 
 // The :id part of /vendor/:id arrives through useParams().
 function VendorPage() {
@@ -27,6 +28,7 @@ function VendorPage() {
       <h2 className="section-title">{vendor.name}</h2>
       <p className="muted">{vendor.location} · {vendor.openHours}</p>
       <MenuList items={vendor.menu} />
+      <VendorReviews vendor={vendor} />
     </section>
   )
 }
