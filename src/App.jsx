@@ -11,6 +11,7 @@ import LoginPage from './pages/LoginPage.jsx'
 import RegisterPage from './pages/RegisterPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 import FavouritesPage from './features/favourites/FavouritesPage.jsx'
+import ReviewsPage from './features/reviews/ReviewsPage.jsx'
 
 function App() {
   return (
@@ -27,6 +28,7 @@ function App() {
               <Route element={<ProtectedRoute />}>
                 <Route path="cart" element={<CartPage />} />
                 <Route path="orders" element={<OrdersPage />} />
+                <Route path="reviews" element={<ReviewsPage />} />
                 <Route path="favourites" element={<FavouritesPage />} />
               </Route>
               <Route path="*" element={<NotFoundPage />} />

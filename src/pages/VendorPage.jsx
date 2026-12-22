@@ -3,6 +3,7 @@ import { useVendors } from '../hooks/useVendors.js'
 import MenuList from '../components/MenuList.jsx'
 import { Loading, ErrorMessage } from '../components/Status.jsx'
 import FavouriteButton from '../features/favourites/FavouriteButton.jsx'
+import VendorReviews from '../features/reviews/VendorReviews.jsx'
 
 // The :id part of /vendor/:id arrives through useParams().
 function VendorPage() {
@@ -33,6 +34,7 @@ function VendorPage() {
         <FavouriteButton vendor={vendor} />
       </div>
       <MenuList items={vendor.menu} />
+      <VendorReviews vendor={vendor} />
     </section>
   )
 }

@@ -17,6 +17,7 @@ function Header() {
       <NavLink to="/" className="logo-link"><h1 className="logo">CampusEats</h1></NavLink>
       <nav className="nav">
         <NavLink to="/" end>Vendors</NavLink>
+        <NavLink to="/reviews">Reviews</NavLink>
         <NavLink to="/orders">My Orders</NavLink>
         <NavLink to="/favourites">Favourites</NavLink>
         <NavLink to="/cart" className="cart">

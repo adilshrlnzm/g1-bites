@@ -18,6 +18,7 @@ what you asked, what the AI gave you, and what you changed or rejected.
 ## 2411425
 | Date | Tool | What I asked | What I changed / rejected |
 |------|------|--------------|---------------------------|
+| 22/12 | Antigravity | Plan and build the ratings and reviews feature (git branch setup, Firestore rules, useReviews SWR hook, /reviews page, VendorPage and OrdersPage links) | Changed read rule from if true to request.auth != null to pass course Real rules check, and scoped reviews helper functions inside match /reviews/{reviewId} so 2418733's existing rules stay untouched |
 
 ## 2418547
 | Date | Tool | What I asked | What I changed / rejected |
