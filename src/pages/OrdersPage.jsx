@@ -28,6 +28,11 @@ function OrdersPage() {
               {order.lines.map((l) => `${l.qty}× ${l.item.name}`).join(', ')}
             </p>
             <p className="price">RM {order.total.toFixed(2)}</p>
+            {order.promoCode && (
+                <p className="muted">
+                    Promo: <strong>{order.promoCode}</strong> (-RM {order.discountAmount.toFixed(2)})
+                </p>
+            )}
             <OrderReviewLinks order={order} reviewData={reviewData} />
           </li>
         ))}
