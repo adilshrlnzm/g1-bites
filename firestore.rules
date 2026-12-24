@@ -158,5 +158,25 @@ service cloud.firestore {
       // Delete: original review author only
       allow delete: if isOwner(resource.data.userId);
     }
+        // — Feature: Order chat · owner 2419609 —
+    match /orders/{orderId}/messages/{messageId} {
+      function order() {
+        return get(/databases/$(database)/documents/orders/$(orderId)).data;
+      }
+      function inChat() {
+        return request.auth != null
+          && (request.auth.uid == order().studentId
+            || request.auth.token.email == 'vendor-' + order().vendorId.split('-')[0] + '@test.com');
+      }
+
+      allow read: if inChat();
+      allow create: if inChat()
+        && request.resource.data.keys().hasOnly(['senderId', 'text', 'createdAt'])
+        && request.resource.data.senderId == request.auth.uid
+        && request.resource.data.text is string
+        && request.resource.data.text.size() > 0
+        && request.resource.data.text.size() <= 500
+        && request.resource.data.createdAt == request.time;
+    }
   }
 }

@@ -14,7 +14,8 @@ what you asked, what the AI gave you, and what you changed or rejected.
 
 ## 2419609
 | Date | Tool | What I asked | What I changed / rejected |
-|------|------|--------------|---------------------------|
+| 24/12| ChatGPT | Guidance on planning the Order Chat feature including file structure, CSS styling & Firestore security rule| I split the Firestore code in a hook file which is separate from the pages to make it easier to debug later on       |
+
 
 ## 2411425
 | Date | Tool | What I asked | What I changed / rejected |
