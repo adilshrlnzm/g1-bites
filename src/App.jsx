@@ -14,6 +14,8 @@ import FavouritesPage from './features/favourites/FavouritesPage.jsx'
 import ReviewsPage from './features/reviews/ReviewsPage.jsx'
 import GroupOrdersPage from './features/grouporders/GroupOrdersPage.jsx'   // 2418547
 import GroupOrderPage from './features/grouporders/GroupOrderPage.jsx'     // 2418547
+import OrderChatPage from './features/OrderChat/OrderChatPage.jsx'
+import ChatRoomPage from './features/OrderChat/ChatRoomPage.jsx'
 
 function App() {
   return (
@@ -34,6 +36,8 @@ function App() {
                 <Route path="favourites" element={<FavouritesPage />} />
                 <Route path="groups" element={<GroupOrdersPage />} />       // 2418547
                 <Route path="groups/:id" element={<GroupOrderPage />} />    // 2418547
+                <Route path="OrderChat" element={<OrderChatPage />} />
+                <Route path="OrderChat/:chatId" element={<ChatRoomPage />} />
               </Route>
               <Route path="*" element={<NotFoundPage />} />
             </Route>
