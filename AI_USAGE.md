@@ -7,6 +7,7 @@ what you asked, what the AI gave you, and what you changed or rejected.
 |------|----------|-------------------------------------------------------------|-------------------------------------|
 | 9/12 | Deepseek | double check if i missed anything before commiting base app | i didnt change anything             |
 | 22/12| Deepseek | Asked help with Git/GitHub setup,and building the Favourites feature and confirmation popup before removing | doubled check and proof read before and demo tested to get the ui that i wanted.          |
+| 27/12| Deepseek | Move orders from `localStorage` to Firestore, fix Header spacing/nav link nesting, and set up PWA/offline with `vite-plugin-pwa` | i didnt change anything|
 
 ## 2411925
 | Date | Tool | What I asked | What I changed / rejected |
