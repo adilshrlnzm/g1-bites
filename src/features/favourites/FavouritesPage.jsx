@@ -21,7 +21,7 @@ function FavouritesPage() {
     )
   }
 
-  function handleReorder(fav) {
+    function handleReorder(fav) {
     addToCart({
       id: fav.itemId,
       name: fav.name,
@@ -29,6 +29,8 @@ function FavouritesPage() {
       price: fav.price,
       category: fav.category ?? '',
       available: true,
+      vendorId: fav.vendorId,
+      vendorName: fav.vendorName,
     })
   }
 

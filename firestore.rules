@@ -8,13 +8,17 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
-    // — Feature: Favourites · owner 2418733 —
-    match /users/{uid}/favourites/{itemId} {
-      allow read: if request.auth != null && request.auth.uid == uid;
-      allow create, update: if request.auth != null
-        && request.auth.uid == uid
-        && request.resource.data.itemId == itemId;
-      allow delete: if request.auth != null && request.auth.uid == uid;
+        // 2418733: orders — signed-in user can read/create own orders only
+    match /orders/{orderId} {
+      allow read: if request.auth != null
+        && resource.data.userId == request.auth.uid;
+      allow create: if request.auth != null
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.studentId == request.auth.uid
+        && request.resource.data.vendorId is string
+        && request.resource.data.total is number
+        && request.resource.data.lines is list;
+      allow update, delete: if false;
     }
 
         // — Feature: Group orders · owner 2418547 —
