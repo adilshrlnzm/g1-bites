@@ -19,18 +19,29 @@ function validate(values) {
 function CheckoutForm({ onPlaceOrder }) {
   const [values, setValues] = useState({ name: '', mahallah: '', pickupTime: '' })
   const [errors, setErrors] = useState({})
+  const [submitting, setSubmitting] = useState(false)
+  const [submitError, setSubmitError] = useState('')
 
   function handleChange(event) {
     const { name, value } = event.target
     setValues((prev) => ({ ...prev, [name]: value }))
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault() // stop the browser reloading the page
     const found = validate(values)
     setErrors(found)
-    if (Object.keys(found).length === 0) {
-      onPlaceOrder(values)
+    if (Object.keys(found).length > 0) return
+
+    setSubmitting(true)
+    setSubmitError('')
+    try {
+      await onPlaceOrder(values)
+    } catch (err) {
+      console.error(err)
+      setSubmitError('Could not place order. Please try again.')
+    } finally {
+      setSubmitting(false)
     }
   }
 
@@ -55,7 +66,11 @@ function CheckoutForm({ onPlaceOrder }) {
       <input id="pickupTime" name="pickupTime" type="time" value={values.pickupTime} onChange={handleChange} />
       {errors.pickupTime && <p className="field-error">{errors.pickupTime}</p>}
 
-      <button type="submit" className="btn">Place order</button>
+      {submitError && <p className="field-error">{submitError}</p>}
+
+      <button type="submit" className="btn" disabled={submitting}>
+        {submitting ? 'Placing order…' : 'Place order'}
+      </button>
     </form>
   )
 }

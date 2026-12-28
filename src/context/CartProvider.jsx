@@ -1,9 +1,13 @@
 import { CartContext } from './cart-context.js'
 import { useLocalStorage } from '../hooks/useLocalStorage.js'
+import { useAuth } from '../hooks/useAuth.js'
+import { db } from '../firebase.js'
+import { doc, setDoc, serverTimestamp } from 'firebase/firestore'
 
 // CartProvider owns the cart and the orders, and shares them with every component below it.
 // No more passing cart props through Header, pages and lists (prop drilling).
 export function CartProvider({ children }) {
+  const { user } = useAuth()
   const [cart, setCart] = useLocalStorage('campuseats-cart', [])
   const [orders, setOrders] = useLocalStorage('campuseats-orders', [])
 
@@ -29,14 +33,29 @@ export function CartProvider({ children }) {
     setCart((prev) => prev.filter((line) => line.item.id !== itemId))
   }
 
-  function placeOrder(details) {
+  async function placeOrder(details) {
+    const orderId = `ord-${Date.now()}`
+    const total = cart.reduce((sum, line) => sum + line.item.price * line.qty, 0)
+
     const order = {
-      id: `ord-${Date.now()}`,
+      id: orderId,
       createdAt: new Date().toISOString(),
       ...details,
       lines: cart,
-      total: cart.reduce((sum, line) => sum + line.item.price * line.qty, 0),
+      total,
     }
+
+    if (user) {
+      await setDoc(doc(db, 'orders', orderId), {
+        userId: user.uid,
+        ...details,
+        lines: cart,
+        total,
+        createdAt: serverTimestamp(),
+      })
+    }
+
+    // Keep a local copy as fallback / offline cache
     setOrders((prev) => [order, ...prev])
     setCart([])
     return order
