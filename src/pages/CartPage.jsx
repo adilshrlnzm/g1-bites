@@ -50,24 +50,14 @@ function CartPage() {
         }
     }
 
-    function handlePlaceOrder(details) {
-    placeOrder({
-        ...details,
-        promoCode: appliedPromo ? appliedPromo.code : null,
-        discountAmount: discount,
-        total: finalTotal,
-    })
-    navigate('/orders') // move to another page from code, not from a click on a link
-    }
-
-    function handlePlaceOrder(details) {
+    async function handlePlaceOrder(details) {
         placeOrder({
             ...details,
             promoCode: appliedPromo ? appliedPromo.code : null,
             discountAmount: discount,
             total: finalTotal,
         })
-        navigate('/orders')
+        navigate('/orders') // move to another page from code, not from a click on a link
     }
 
     if (cart.length === 0) {

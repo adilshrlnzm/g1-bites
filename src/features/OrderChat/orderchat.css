@@ -1,0 +1,7 @@
+.chat-box { display: flex; flex-direction: column; gap: 0.4rem; max-height: 55vh; overflow-y: auto; }
+.bubble { align-self: flex-start; max-width: 80%; margin: 0; padding: 0.5rem 0.75rem;
+  border-radius: var(--radius); background: var(--bg); overflow-wrap: anywhere; }
+.bubble.mine { align-self: flex-end; background: var(--green-light); }
+.chat-form { display: flex; gap: 0.5rem; margin-top: 0.75rem; }
+.chat-form input { flex: 1; min-width: 0; padding: 0.5rem; border: 1px solid #c5cbd3;
+  border-radius: 8px; font: inherit; }
