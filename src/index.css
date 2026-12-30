@@ -62,6 +62,17 @@ body { margin: 0; }
   background: var(--green); color: #fff; font-weight: 600; cursor: pointer;
 }
 .btn:disabled { background: #c5cbd3; cursor: not-allowed; }
+.btn-danger {
+  background-color: #fee2e2;
+  color: #dc2626;
+  border: 1px solid #fca5a5;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease-in-out;
+}
 
 .footer { text-align: center; color: var(--muted); padding: 2rem 1rem; font-size: 0.85rem; }
 

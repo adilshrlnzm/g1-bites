@@ -11,6 +11,7 @@ what you asked, what the AI gave you, and what you changed or rejected.
 ## 2411925
 | Date | Tool | What I asked | What I changed / rejected |
 |------|------|--------------|---------------------------|
+| 24/12 | Gemini | Draft promo code validation, discount math, checkout wiring, and `firestore.rules`. Also debug why placed orders reverted to the original subtotal | Applied promo state and `handlePlaceOrder` updates in `CartPage.jsx` |
 
 ## 2419609
 | Date | Tool | What I asked | What I changed / rejected |

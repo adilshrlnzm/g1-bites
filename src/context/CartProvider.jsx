@@ -35,7 +35,8 @@ export function CartProvider({ children }) {
 
   async function placeOrder(details) {
     const orderId = `ord-${Date.now()}`
-    const total = cart.reduce((sum, line) => sum + line.item.price * line.qty, 0)
+    const subtotal = cart.reduce((sum, line) => sum + line.item.price * line.qty, 0)
+    const total = details.total ?? subtotal
 
     const order = {
       id: orderId,
