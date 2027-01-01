@@ -7,7 +7,7 @@ import StarRating from './StarRating.jsx'
 import { formatReviewDate } from './reviewHelpers.js'
 import './reviews.css'
 
-function ReviewCard({ review, currentUserId, showVendorLink = true, onEdit, onDelete }) {
+function ReviewCard({ review, currentUserId, showVendorLink = true, isOffline = false, onEdit, onDelete }) {
   const [confirming, setConfirming] = useState(false)
   const [deleting, setDeleting] = useState(false)
   const [deleteError, setDeleteError] = useState('')
@@ -63,7 +63,8 @@ function ReviewCard({ review, currentUserId, showVendorLink = true, onEdit, onDe
                 <button
                   type="button"
                   className="review-action-btn danger"
-                  disabled={deleting}
+                  disabled={deleting || isOffline}
+                  title={isOffline ? 'Reconnect to the internet to delete reviews' : undefined}
                   onClick={handleConfirmDelete}
                 >
                   {deleting ? 'Deleting…' : 'Yes'}
@@ -85,6 +86,8 @@ function ReviewCard({ review, currentUserId, showVendorLink = true, onEdit, onDe
                 <button
                   type="button"
                   className="review-action-btn"
+                  disabled={isOffline}
+                  title={isOffline ? 'Reconnect to the internet to edit reviews' : undefined}
                   onClick={() => onEdit?.(review)}
                 >
                   Edit
@@ -92,6 +95,8 @@ function ReviewCard({ review, currentUserId, showVendorLink = true, onEdit, onDe
                 <button
                   type="button"
                   className="review-action-btn danger"
+                  disabled={isOffline}
+                  title={isOffline ? 'Reconnect to the internet to delete reviews' : undefined}
                   onClick={() => setConfirming(true)}
                 >
                   Delete

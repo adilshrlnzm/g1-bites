@@ -130,6 +130,22 @@
   margin: 0 0 0.75rem;
 }
 
+.reviews-offline-banner {
+  background: #fff8e6;
+  color: #7c4d03;
+  border: 1px solid #f5d08a;
+  border-radius: 8px;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin: 0 0 0.75rem;
+}
+
+.reviews-form .btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 /* Star rating */
 .star-picker {
   display: flex;
@@ -276,6 +292,12 @@
 
 .review-action-btn:hover {
   text-decoration: underline;
+}
+
+.review-action-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  text-decoration: none;
 }
 
 .review-action-btn.danger {

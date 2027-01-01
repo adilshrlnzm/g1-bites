@@ -74,7 +74,29 @@ export function useReviews(vendorId = null) {
   const [reviews, setReviews] = useState([])
   const [loading, setLoading] = useState(true)
   const [isStale, setIsStale] = useState(false)
+  const [isOffline, setIsOffline] = useState(
+    () => typeof navigator !== 'undefined' && !navigator.onLine,
+  )
   const [error, setError] = useState(null)
+
+  // Track browser online/offline transitions so the UI can show offline cached status.
+  useEffect(() => {
+    function handleOnline() {
+      setIsOffline(false)
+    }
+
+    function handleOffline() {
+      setIsOffline(true)
+      setLoading(false)
+    }
+
+    window.addEventListener('online', handleOnline)
+    window.addEventListener('offline', handleOffline)
+    return () => {
+      window.removeEventListener('online', handleOnline)
+      window.removeEventListener('offline', handleOffline)
+    }
+  }, [])
 
   useEffect(() => {
     if (authLoading) {
@@ -91,6 +113,8 @@ export function useReviews(vendorId = null) {
       return
     }
 
+    const offlineNow = typeof navigator !== 'undefined' && !navigator.onLine
+
     // 1. Stale: show cached reviews immediately while Firestore revalidates.
     const cached = readCache(vendorId)
     if (cached.length > 0) {
@@ -100,7 +124,7 @@ export function useReviews(vendorId = null) {
     } else {
       setReviews([])
       setIsStale(false)
-      setLoading(true)
+      setLoading(!offlineNow)
     }
     setError(null)
 
@@ -135,6 +159,10 @@ export function useReviews(vendorId = null) {
   async function saveReview({ vendorId: targetVendorId, vendorName, rating, comment, orderId = null }) {
     if (!user) {
       throw new Error('Please log in to submit a review.')
+    }
+
+    if (typeof navigator !== 'undefined' && !navigator.onLine) {
+      throw new Error('You are offline. Reconnect to the internet to save your review.')
     }
 
     const reviewId = buildReviewId(user.uid, targetVendorId)
@@ -183,8 +211,12 @@ export function useReviews(vendorId = null) {
       throw new Error('Please log in to delete your review.')
     }
 
+    if (typeof navigator !== 'undefined' && !navigator.onLine) {
+      throw new Error('You are offline. Reconnect to the internet to delete your review.')
+    }
+
     await deleteDoc(doc(db, 'reviews', reviewId))
   }
 
-  return { reviews, loading, isStale, error, saveReview, deleteReview }
+  return { reviews, loading, isStale, isOffline, error, saveReview, deleteReview }
 }
