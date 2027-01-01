@@ -16,7 +16,15 @@ import './reviews.css'
 function ReviewsPage() {
   const { user, loading: authLoading } = useAuth()
   const { vendors, loading: vendorsLoading, error: vendorsError, reload } = useVendors()
-  const { reviews, loading: reviewsLoading, isStale, error: reviewsError, saveReview, deleteReview } = useReviews()
+  const {
+    reviews,
+    loading: reviewsLoading,
+    isStale,
+    isOffline,
+    error: reviewsError,
+    saveReview,
+    deleteReview,
+  } = useReviews()
 
   const [searchParams, setSearchParams] = useSearchParams()
   const location = useLocation()
@@ -150,6 +158,7 @@ function ReviewsPage() {
             initialOrderId={orderIdFromUrl}
             existingReviews={reviews}
             editingReview={editingReview}
+            isOffline={isOffline}
             onCancelEdit={editingReview ? () => setEditingReview(null) : undefined}
             onSave={saveReview}
           />
@@ -159,6 +168,7 @@ function ReviewsPage() {
           reviews={visibleReviews}
           loading={reviewsLoading}
           isStale={isStale}
+          isOffline={isOffline}
           error={reviewsError}
           currentUserId={user.uid}
           showVendorLink={!selectedVendorId}

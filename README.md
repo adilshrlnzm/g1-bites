@@ -19,7 +19,7 @@ Live: https://g1-bites.web.app
 | Favourites | convenient for repeat customers          | /favourites       | favourites     | Stale-While-Revalidate |
 | Promotions | gives customers discounts for orders     | /promotions       | promotions     | Stale-While-Revalidate |
 | Order Chat | allows customer to communicate with vendors about their order     | /OrderChat       | OrderChat     | Network-First |
-| Rating and Reviews | Give starts and short reviews after pickup     | /reviews       | reviews     | Stale-While-Revalidate |
+| Rating and Reviews | Give stars and short reviews after pickup     | /reviews       | reviews     | Stale-While-Revalidate |
 | Group Order | Can order for a groups order     | /groupOrder       | groupOrder    | Stale-While-Revalidate |
 
 ## Run it

@@ -15,6 +15,7 @@ function ReviewForm({
   initialOrderId = null,
   existingReviews = [],
   editingReview = null,
+  isOffline = false,
   onCancelEdit,
   onSave,
 }) {
@@ -87,6 +88,11 @@ function ReviewForm({
     setNotice('')
     setSubmitError('')
 
+    if (isOffline) {
+      setSubmitError('You are offline. Reconnect to the internet to save your review.')
+      return
+    }
+
     const found = validateReview({ vendorId, rating, comment })
     setErrors(found)
     if (Object.keys(found).length > 0) return
@@ -114,6 +120,12 @@ function ReviewForm({
   return (
     <form className="card form reviews-form" onSubmit={handleSubmit} noValidate>
       <h3>{isUpdating ? 'Update your review' : 'Write a review'}</h3>
+
+      {isOffline && (
+        <p className="reviews-offline-banner" role="status">
+          You are offline. Reconnect to post or update a review.
+        </p>
+      )}
 
       {initialOrderId && (
         <p className="muted">
@@ -196,8 +208,14 @@ function ReviewForm({
       )}
 
       <div className="reviews-form-actions">
-        <button type="submit" className="btn" disabled={busy}>
-          {busy ? 'Saving…' : isUpdating ? 'Update review' : 'Post review'}
+        <button type="submit" className="btn" disabled={busy || isOffline}>
+          {isOffline
+            ? 'Offline — reconnect to save'
+            : busy
+              ? 'Saving…'
+              : isUpdating
+                ? 'Update review'
+                : 'Post review'}
         </button>
         {onCancelEdit && (editingReview || lockedVendor) && (
           <button type="button" className="btn btn-outline" onClick={onCancelEdit} disabled={busy}>
