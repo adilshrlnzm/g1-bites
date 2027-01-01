@@ -12,6 +12,7 @@ what you asked, what the AI gave you, and what you changed or rejected.
 ## 2411925
 | Date | Tool | What I asked | What I changed / rejected |
 |------|------|--------------|---------------------------|
+| 24/12 | Gemini | Draft promo code validation, discount math, checkout wiring, and `firestore.rules`. Also debug why placed orders reverted to the original subtotal | Applied promo state and `handlePlaceOrder` updates in `CartPage.jsx` |
 
 ## 2419609
 | Date | Tool | What I asked | What I changed / rejected |
@@ -22,6 +23,7 @@ what you asked, what the AI gave you, and what you changed or rejected.
 | Date | Tool | What I asked | What I changed / rejected |
 |------|------|--------------|---------------------------|
 | 22/12 | Antigravity | Plan and build the ratings and reviews feature (git branch setup, Firestore rules, useReviews SWR hook, /reviews page, VendorPage and OrdersPage links) | Changed read rule from if true to request.auth != null to pass course Real rules check, and scoped reviews helper functions inside match /reviews/{reviewId} so 2418733's existing rules stay untouched |
+| 1/1 | Antigravity | Audit remaining project briefing tasks and add offline mode handling for Ratings & Reviews | Kept Workbox config out of this commit to avoid conflicting with 2418733's pending PWA PR, and added online/offline UI banners and write guards in src/features/reviews/ |
 
 ## 2418547
 | Date | Tool | What I asked | What I changed / rejected |

@@ -13,7 +13,7 @@ import './reviews.css'
 
 function VendorReviews({ vendor }) {
   const { user } = useAuth()
-  const { reviews, loading, isStale, error, saveReview, deleteReview } = useReviews(vendor.id)
+  const { reviews, loading, isStale, isOffline, error, saveReview, deleteReview } = useReviews(vendor.id)
   const [showForm, setShowForm] = useState(false)
 
   const summary = useMemo(() => computeSummary(reviews), [reviews])
@@ -79,6 +79,7 @@ function VendorReviews({ vendor }) {
             lockedVendor={vendor}
             existingReviews={reviews}
             editingReview={myReview}
+            isOffline={isOffline}
             onCancelEdit={() => setShowForm(false)}
             onSave={async (payload) => {
               const result = await saveReview(payload)
@@ -93,6 +94,7 @@ function VendorReviews({ vendor }) {
         reviews={reviews}
         loading={loading}
         isStale={isStale}
+        isOffline={isOffline}
         error={error}
         currentUserId={user.uid}
         showVendorLink={false}

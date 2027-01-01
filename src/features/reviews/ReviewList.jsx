@@ -9,6 +9,7 @@ function ReviewList({
   reviews,
   loading,
   isStale,
+  isOffline = false,
   error,
   currentUserId,
   showVendorLink = true,
@@ -18,13 +19,19 @@ function ReviewList({
 }) {
   return (
     <div>
-      {isStale && (
-        <p className="reviews-stale-banner" role="status">
-          Showing cached reviews while syncing latest updates…
+      {isOffline ? (
+        <p className="reviews-offline-banner" role="status">
+          Offline mode — showing cached reviews. Posting, editing, and deleting require an internet connection.
         </p>
+      ) : (
+        isStale && (
+          <p className="reviews-stale-banner" role="status">
+            Showing cached reviews while syncing latest updates…
+          </p>
+        )
       )}
 
-      {error && (
+      {error && !isOffline && (
         <div className="card error" role="alert" style={{ marginBottom: '0.75rem' }}>
           <p style={{ margin: 0 }}>Could not sync live reviews: {error}</p>
         </div>
@@ -35,7 +42,9 @@ function ReviewList({
       ) : reviews.length === 0 ? (
         <div className="card">
           <p className="muted" style={{ margin: 0 }}>
-            {emptyMessage}
+            {isOffline
+              ? 'You are offline and no reviews are cached on this device yet. Open reviews once while online to cache them.'
+              : emptyMessage}
           </p>
         </div>
       ) : (
@@ -46,6 +55,7 @@ function ReviewList({
               review={review}
               currentUserId={currentUserId}
               showVendorLink={showVendorLink}
+              isOffline={isOffline}
               onEdit={onEdit}
               onDelete={onDelete}
             />
