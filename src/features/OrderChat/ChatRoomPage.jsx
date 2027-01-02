@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { useAuth } from '../../hooks/useAuth.js'
 import { useMessages } from './useOrderChat.js'
-import './orderChat.css'
+import './orderchat.css'
 
 function ChatRoomPage() {
   const { chatId } = useParams()
