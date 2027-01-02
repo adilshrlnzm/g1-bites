@@ -2,7 +2,7 @@
 // Feature: Group orders · owner 2418547
 // Displays a group order, allowing members to join, add or remove items, and submit the order.
 
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { useVendors } from '../../hooks/useVendors.js'
 import { useOnlineStatus } from '../../hooks/useOnlineStatus.js'
