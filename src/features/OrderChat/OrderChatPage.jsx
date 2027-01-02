@@ -2,33 +2,30 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { useAuth } from '../../hooks/useAuth.js'
-import { useCart } from '../../hooks/useCart.js'
 import { useVendors } from '../../hooks/useVendors.js'
-import { openChat, useVendorChats, vendorEmail } from './useOrderChat.js'
+import { openChat, useMyOrders, useVendorChats, vendorEmail } from './useOrderChat.js'
 
 function OrderChatPage() {
   const { user } = useAuth()
-  const { orders } = useCart()
+  const { orders, error: ordersError } = useMyOrders(user.uid)
   const { vendors } = useVendors()
   const navigate = useNavigate()
   const [error, setError] = useState('')
   const myShop = vendors.find((v) => vendorEmail(v.id) === user.email)
-  const vendorChats = useVendorChats(myShop?.id)
+  const { chats: vendorChats, error: chatsError } = useVendorChats(myShop?.id)
 
-  async function start(order, vendor) {
+  function start(order, vendor) {
     setError('')
-    try {
-      const chatId = await openChat(order, vendor, user)
-      navigate(`/OrderChat/${encodeURIComponent(chatId)}`)
-    } catch (err) {
-      setError(err.message)
-    }
+    const { chatId, saved } = openChat(order, vendor, user)
+    saved.catch(() => alert('Chat could not be created.'))
+    navigate(`/OrderChat/${encodeURIComponent(chatId)}`)
   }
 
   if (myShop) {
     return (
       <section>
         <h2 className="section-title">{myShop.name} · customer chats</h2>
+        {chatsError && <p className="field-error" role="alert">{chatsError}</p>}
         {vendorChats.length === 0 && <p className="muted">No chats yet.</p>}
         {vendorChats.map((c) => (
           <p key={c.id} className="card">
@@ -44,7 +41,7 @@ function OrderChatPage() {
   return (
     <section>
       <h2 className="section-title">Order chat</h2>
-      {error && <p className="field-error" role="alert">{error}</p>}
+      {(error || ordersError) && <p className="field-error" role="alert">{error || ordersError}</p>}
       {orders.length === 0 && <p className="muted">Place an order first, then you can chat.</p>}
       {orders.map((order) => (
         <div key={order.id} className="card">
