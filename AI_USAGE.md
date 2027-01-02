@@ -31,3 +31,4 @@ what you asked, what the AI gave you, and what you changed or rejected.
 |------|------|--------------|---------------------------|
 | 15/12 | Chatgpt | how to delete a branch & how to hard reset | nothing |
 | 23/12 | Claude | help me do this feature: Group orders One order for a mahallah floor or club; members add items data in firestore: grouporders + items rule: Only members of that order | nothing |
+| 2/1 | ChatGPT | Guided me through implementing PWA offline support for Group Orders, including Firestore persistent cache, real-time snapshot metadata, pending-write indicators, offline restrictions, and testing offline synchronisation | Updated `firebase.js`, `useGroupOrders.js`, `GroupOrderPage.jsx`, and `GroupOrdersPage.jsx`; tested offline loading, adding items offline, and synchronisation after reconnecting |
