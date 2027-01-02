@@ -7,12 +7,12 @@ import { openChat, useMyOrders, useVendorChats, vendorEmail } from './useOrderCh
 
 function OrderChatPage() {
   const { user } = useAuth()
-  const { orders, error: ordersError } = useMyOrders(user.uid)
+  const { orders, fromCache: ordersCached, error: ordersError } = useMyOrders(user.uid)
   const { vendors } = useVendors()
   const navigate = useNavigate()
   const [error, setError] = useState('')
   const myShop = vendors.find((v) => vendorEmail(v.id) === user.email)
-  const { chats: vendorChats, error: chatsError } = useVendorChats(myShop?.id)
+  const { chats: vendorChats, fromCache: chatsCached, error: chatsError } = useVendorChats(myShop?.id)
 
   function start(order, vendor) {
     setError('')
@@ -26,12 +26,14 @@ function OrderChatPage() {
       <section>
         <h2 className="section-title">{myShop.name} · customer chats</h2>
         {chatsError && <p className="field-error" role="alert">{chatsError}</p>}
+        {chatsCached && <p className="muted" role="status">Saved copy from your last visit.</p>}
         {vendorChats.length === 0 && <p className="muted">No chats yet.</p>}
         {vendorChats.map((c) => (
           <p key={c.id} className="card">
             <Link to={`/OrderChat/${encodeURIComponent(c.id)}`}>
               {c.studentName} · pickup {c.pickupTime}
             </Link>
+            {c.pending && <small> Waiting to send</small>}
           </p>
         ))}
       </section>
@@ -42,6 +44,7 @@ function OrderChatPage() {
     <section>
       <h2 className="section-title">Order chat</h2>
       {(error || ordersError) && <p className="field-error" role="alert">{error || ordersError}</p>}
+      {ordersCached && <p className="muted" role="status">Saved copy from your last visit.</p>}
       {orders.length === 0 && <p className="muted">Place an order first, then you can chat.</p>}
       {orders.map((order) => (
         <div key={order.id} className="card">

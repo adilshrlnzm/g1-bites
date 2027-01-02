@@ -23,40 +23,53 @@ export function openChat(order, vendor, user) {
 // The student's orders, read from Firestore
 export function useMyOrders(uid) {
   const [orders, setOrders] = useState([])
+  const [fromCache, setFromCache] = useState(false)
   const [error, setError] = useState('')
   useEffect(() => {
     const q = query(collection(db, 'orders'), where('userId', '==', uid))
     return onSnapshot(
       q,
-      (snap) => setOrders(
-        snap.docs
-          .map((d) => ({ id: d.id, ...d.data({ serverTimestamps: 'estimate' }) }))
-          .sort((a, b) => (b.createdAt?.toMillis?.() ?? 0) - (a.createdAt?.toMillis?.() ?? 0)),
-      ),
+      { includeMetadataChanges: true },
+      (snap) => {
+        setFromCache(snap.metadata.fromCache)
+        setOrders(
+          snap.docs
+            .map((d) => ({ id: d.id, ...d.data({ serverTimestamps: 'estimate' }) }))
+            .sort((a, b) => (b.createdAt?.toMillis?.() ?? 0) - (a.createdAt?.toMillis?.() ?? 0)),
+        )
+      },
       () => setError('Could not load your orders.'),
     )
   }, [uid])
-  return { orders, error }
+  return { orders, fromCache, error }
 }
 
 // Vendor inbox: every chat for this shop
 export function useVendorChats(vendorId) {
   const [chats, setChats] = useState([])
+  const [fromCache, setFromCache] = useState(false)
   const [error, setError] = useState('')
   useEffect(() => {
     if (!vendorId) return
     const q = query(collection(db, 'orderChats'), where('vendorId', '==', vendorId))
     return onSnapshot(
       q,
-      (snap) => setChats(snap.docs.map((d) => ({ id: d.id, ...d.data() }))),
+      { includeMetadataChanges: true },
+      (snap) => {
+        setFromCache(snap.metadata.fromCache)
+        setChats(snap.docs.map((d) => ({
+          id: d.id, ...d.data(), pending: d.metadata.hasPendingWrites,
+        })))
+      },
       () => setError('Could not load chats.'),
     )
   }, [vendorId])
-  return { chats, error }
+  return { chats, fromCache, error }
 }
 
 export function useMessages(chatId, user) {
   const [messages, setMessages] = useState([])
+  const [fromCache, setFromCache] = useState(false)
   const [error, setError] = useState('')
 
   useEffect(() => {
@@ -64,12 +77,15 @@ export function useMessages(chatId, user) {
     return onSnapshot(
       q,
       { includeMetadataChanges: true },
-      (snap) => setMessages(snap.docs.map((d) => ({
-        id: d.id,
-        senderId: d.data().senderId,
-        text: d.data().text,
-        pending: d.metadata.hasPendingWrites,
-      }))),
+      (snap) => {
+        setFromCache(snap.metadata.fromCache)
+        setMessages(snap.docs.map((d) => ({
+          id: d.id,
+          senderId: d.data().senderId,
+          text: d.data().text,
+          pending: d.metadata.hasPendingWrites,
+        })))
+      },
       () => setError('You cannot open this chat.'),
     )
   }, [chatId])
@@ -81,5 +97,5 @@ export function useMessages(chatId, user) {
       createdAt: serverTimestamp(),
     })
 
-  return { messages, error, send }
+  return { messages, fromCache, error, send }
 }
