@@ -1,0 +1,4 @@
+{
+  "student": ["Is my order ready?", "I will be 10 minutes late.", "No sambal, please."],
+  "vendor": ["We are preparing your order.", "Your order is ready for pickup.", "Sorry, that item is sold out."]
+}

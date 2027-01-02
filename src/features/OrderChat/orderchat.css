@@ -5,3 +5,7 @@
 .chat-form { display: flex; gap: 0.5rem; margin-top: 0.75rem; }
 .chat-form input { flex: 1; min-width: 0; padding: 0.5rem; border: 1px solid #c5cbd3;
   border-radius: 8px; font: inherit; }
+.chat-form .btn { width: auto; padding: 0.55rem 1.5rem; }
+.quick-replies { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+.quick-replies button { background: #fff; color: var(--green); border: 1px solid var(--green);
+  border-radius: 999px; padding: 0.35rem 0.75rem; font: inherit; cursor: pointer; }
