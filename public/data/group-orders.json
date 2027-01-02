@@ -1,0 +1,11 @@
+{
+  "tips": [
+    "Join a group order to participate.",
+    "Add your food items before the creator submits the order.",
+    "Check your items and quantities before submission."
+  ],
+  "statuses": {
+    "open": "Accepting items",
+    "submitted": "Order submitted"
+  }
+}
