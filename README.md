@@ -20,7 +20,7 @@ Live: https://g1-bites.web.app
 | Promotions | gives customers discounts for orders     | /promotions       | promotions     | Stale-While-Revalidate |
 | Order Chat | allows customer to communicate with vendors about their order     | /OrderChat       | OrderChat     | Network-First |
 | Rating and Reviews | Give stars and short reviews after pickup     | /reviews       | reviews     | Stale-While-Revalidate |
-| Group Order | Can order for a groups order     | /groupOrder       | groupOrder    | Stale-While-Revalidate |
+| Group Order | Allows students to create and join group orders with friends | /grouporders | grouporders, items | Firestore offline persistence (IndexedDB) |
 
 ## Run it
 1. git clone https://github.com/adilshrlnzm/g1-bites.git && cd g1-bites
